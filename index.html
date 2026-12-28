@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="description" content="GO.Land — Multi-level Wild West Laser Tag, free-roam GO.Land VR Arena, boutique timber Bowling, Bar & Kitchen, and Birthday Loft Lounge under one roof." />
+  <meta name="theme-color" content="#12100d" />
+  <title>GO.Land — Laser Tag, VR Arena, Bowling &amp; Loft Events</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="preload" as="image" href="assets/saloon-lasertag.webp" type="image/webp" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- Scroll Progress Rail -->
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Apple HIG Floating Glass Navigation -->
+  <header class="site-header" id="site-header">
+    <nav class="nav-shell" aria-label="Primary navigation">
+      <a class="brand-mark" href="#hero" aria-label="GO.Land Home">
+        <span class="brand-geo" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="28" height="28" fill="none">
+            <polygon points="4,26 16,6 28,26" fill="#2d6046" />
+            <polygon points="16,6 28,26 20,26" fill="#d98a32" />
+            <polygon points="4,26 12,26 16,14" fill="#f2eadc" opacity="0.9" />
+          </svg>
+        </span>
+        <span class="brand-text">GO<span class="brand-dot">.</span>Land</span>
+      </a>
+
+      <div class="nav-links" id="nav-links" role="tablist" aria-label="Sections">
+        <span class="nav-pill" id="nav-pill" aria-hidden="true"></span>
+        <a href="#worlds" data-nav="worlds">Worlds</a>
+        <a href="#range" data-nav="range">Crossfire</a>
+        <a href="#gallery" data-nav="gallery">Gallery</a>
+        <a href="#planner" data-nav="planner">Plan Night</a>
+      </div>
+
+      <div class="nav-actions">
+        <button class="icon-btn nav-menu-btn" id="mobile-menu-btn" type="button" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Toggle navigation menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="4" y1="7" x2="20" y2="7" />
+            <line x1="4" y1="17" x2="20" y2="17" />
+          </svg>
+        </button>
+        <a class="btn btn-amber btn-nav" href="#planner">
+          <span>Build Your Night</span>
+        </a>
+      </div>
+    </nav>
+
+    <!-- Compact Mobile Drawer -->
+    <div class="mobile-drawer" id="mobile-drawer" hidden>
+      <a href="#worlds" class="drawer-link">Worlds Journey</a>
+      <a href="#range" class="drawer-link">Laser Tag Crossfire</a>
+      <a href="#gallery" class="drawer-link">Spatial Gallery</a>
+      <a href="#bowling-sim" class="drawer-link">Roll the Lane</a>
+      <a href="#planner" class="drawer-link">Plan Your Night</a>
+      <button type="button" class="drawer-link drawer-btn" id="open-tokens-mobile">Design System Tokens</button>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- 1. KINETIC INTERACTIVE HERO -->
+    <section class="hero" id="hero" aria-label="Welcome to GO.Land">
+      <!-- Dynamic full-bleed background stage -->
+      <div class="hero-stage" id="hero-stage" data-active-world="0">
+        <div class="hero-slide is-active" data-world-index="0">
+          <picture>
+            <source srcset="assets/saloon-lasertag.webp" type="image/webp" />
+            <img src="assets/saloon-lasertag.jpg" alt="Players in glowing red and green vests battling inside the two-story Wild West Saloon laser tag arena" fetchpriority="high" />
+          </picture>
+        </div>
+        <div class="hero-slide" data-world-index="1">
+          <picture>
+            <source srcset="assets/goland-vr.webp" type="image/webp" />
+            <img src="assets/goland-vr.jpg" alt="Friends wearing headsets inside the geometric forest-green and amber GO.Land VR arena with spectators cheering" />
+          </picture>
+        </div>
+        <div class="hero-slide" data-world-index="2">
+          <picture>
+            <source srcset="assets/bowling-lounge.webp" type="image/webp" />
+            <img src="assets/bowling-lounge.jpg" alt="Timber and stone boutique bowling lanes with bar lounge and sunlit green hillside windows" />
+          </picture>
+        </div>
+        <div class="hero-slide" data-world-index="3">
+          <picture>
+            <source srcset="assets/birthday-loft.webp" type="image/webp" />
+            <img src="assets/birthday-loft.jpg" alt="Upstairs wooden loft birthday celebration overlooking the bowling lanes with cake, pizza, and balloons" />
+          </picture>
+        </div>
+
+        <div class="hero-vignette" aria-hidden="true"></div>
+        <!-- Geometric mural shards echoing GO.Land VR wall -->
+        <div class="hero-geo-layer" id="hero-geo-layer" aria-hidden="true">
+          <svg class="geo-shard shard-1" viewBox="0 0 120 120"><polygon points="10,110 60,10 110,110" fill="currentColor" /></svg>
+          <svg class="geo-shard shard-2" viewBox="0 0 120 120"><polygon points="0,20 120,0 80,120" fill="currentColor" /></svg>
+          <svg class="geo-shard shard-3" viewBox="0 0 120 120"><polygon points="20,10 110,60 10,110" fill="currentColor" /></svg>
+        </div>
+        <canvas class="ambient-canvas" id="ambient-canvas" aria-hidden="true"></canvas>
+      </div>
+
+      <!-- Hero Content -->
+      <div class="container hero-content">
+        <div class="hero-copy">
+          <p class="hero-eyebrow" id="hero-world-label">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span id="hero-world-kicker">Main Street · Two-Level Arena</span>
+          </p>
+
+          <h1 class="hero-title" id="hero-title">
+            <span class="word-mask"><span class="word-inner">One</span></span>
+            <span class="word-mask"><span class="word-inner">lodge.</span></span><br />
+            <span class="word-mask"><span class="word-inner accent-text" id="hero-dynamic-word">Four worlds.</span></span>
+          </h1>
+
+          <p class="hero-lead" id="hero-lead">
+            Step from fog-lit Wild West Laser Tag into free-roam GO.Land VR, roll timber bowling lanes beside the bar, and gather upstairs in the loft.
+          </p>
+
+          <div class="hero-cta-row">
+            <a class="btn btn-amber btn-lg magnetic" href="#range">
+              <span>Play Crossfire Demo</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </a>
+            <a class="btn btn-glass btn-lg magnetic" href="#worlds">
+              <span>Explore All Arenas</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Interactive World Switcher Dock -->
+        <div class="world-dock" role="tablist" aria-label="Choose featured world">
+          <button class="world-chip is-active" type="button" role="tab" aria-selected="true" data-switch-world="0" style="--chip-accent: #ee5244;">
+            <span class="chip-thumb"><img src="assets/saloon-lasertag.webp" alt="" loading="lazy" /></span>
+            <span class="chip-meta">
+              <strong>Laser Tag</strong>
+              <small>Saloon Arena</small>
+            </span>
+          </button>
+          <button class="world-chip" type="button" role="tab" aria-selected="false" data-switch-world="1" style="--chip-accent: #3f8c64;">
+            <span class="chip-thumb"><img src="assets/goland-vr.webp" alt="" loading="lazy" /></span>
+            <span class="chip-meta">
+              <strong>GO.Land VR</strong>
+              <small>Free-Roam</small>
+            </span>
+          </button>
+          <button class="world-chip" type="button" role="tab" aria-selected="false" data-switch-world="2" style="--chip-accent: #d98a32;">
+            <span class="chip-thumb"><img src="assets/bowling-lounge.webp" alt="" loading="lazy" /></span>
+            <span class="chip-meta">
+              <strong>Bowling</strong>
+              <small>Lanes &amp; Bar</small>
+            </span>
+          </button>
+          <button class="world-chip" type="button" role="tab" aria-selected="false" data-switch-world="3" style="--chip-accent: #b86b49;">
+            <span class="chip-thumb"><img src="assets/birthday-loft.webp" alt="" loading="lazy" /></span>
+            <span class="chip-meta">
+              <strong>Loft Events</strong>
+              <small>Parties</small>
+            </span>
+          </button>
+        </div>
+      </div>
+
+      <div class="hero-scroll-hint" aria-hidden="true">
+        <span class="scroll-line"></span>
+      </div>
+    </section>
+
+    <!-- 2. DUAL SCROLL-VELOCITY KINETIC MARQUEE -->
+    <section class="ticker-band" aria-label="Venue highlights">
+      <div class="ticker-row" data-direction="-1">
+        <div class="ticker-track">
+          <span>GO.Land VR</span><i class="diamond" aria-hidden="true"></i>
+          <span>Wild West Laser Tag</span><i class="diamond" aria-hidden="true"></i>
+          <span>Two-Story Arena</span><i class="diamond" aria-hidden="true"></i>
+          <span>Boutique Bowling</span><i class="diamond" aria-hidden="true"></i>
+          <span>Birthday Loft</span><i class="diamond" aria-hidden="true"></i>
+          <span>Bar &amp; Kitchen</span><i class="diamond" aria-hidden="true"></i>
+          <span>GO.Land VR</span><i class="diamond" aria-hidden="true"></i>
+          <span>Wild West Laser Tag</span><i class="diamond" aria-hidden="true"></i>
+          <span>Two-Story Arena</span><i class="diamond" aria-hidden="true"></i>
+          <span>Boutique Bowling</span><i class="diamond" aria-hidden="true"></i>
+          <span>Birthday Loft</span><i class="diamond" aria-hidden="true"></i>
+          <span>Bar &amp; Kitchen</span><i class="diamond" aria-hidden="true"></i>
+        </div>
+      </div>
+      <div class="ticker-row ticker-row-alt" data-direction="1">
+        <div class="ticker-track">
+          <span>Saloon Showdown</span><i class="diamond" aria-hidden="true"></i>
+          <span>Free-Roam Multiplayer</span><i class="diamond" aria-hidden="true"></i>
+          <span>Timber &amp; Stone Lodge</span><i class="diamond" aria-hidden="true"></i>
+          <span>Spectator Lounge</span><i class="diamond" aria-hidden="true"></i>
+          <span>Upper Balcony Catwalk</span><i class="diamond" aria-hidden="true"></i>
+          <span>Team Celebrations</span><i class="diamond" aria-hidden="true"></i>
+          <span>Saloon Showdown</span><i class="diamond" aria-hidden="true"></i>
+          <span>Free-Roam Multiplayer</span><i class="diamond" aria-hidden="true"></i>
+          <span>Timber &amp; Stone Lodge</span><i class="diamond" aria-hidden="true"></i>
+          <span>Spectator Lounge</span><i class="diamond" aria-hidden="true"></i>
+          <span>Upper Balcony Catwalk</span><i class="diamond" aria-hidden="true"></i>
+          <span>Team Celebrations</span><i class="diamond" aria-hidden="true"></i>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. SCROLLYTELLING LIST-DETAIL WORLD JOURNEY -->
+    <section class="worlds-section" id="worlds" aria-labelledby="worlds-heading">
+      <div class="container">
+        <div class="section-header reveal">
+          <h2 id="worlds-heading" class="section-title">Explore every floor</h2>
+          <p class="section-sub">Scroll through the lodge or click glowing markers inside each photograph to inspect the real spaces up close.</p>
+          <div class="atmosphere-switch" role="group" aria-label="Atmosphere lighting preview">
+            <button type="button" class="atmo-btn is-active" data-atmo="balanced">Ambient</button>
+            <button type="button" class="atmo-btn" data-atmo="arena">Arena Dusk</button>
+            <button type="button" class="atmo-btn" data-atmo="lodge">Golden Lodge</button>
+          </div>
+        </div>
+
+        <div class="journey-layout">
+          <!-- Sticky Visual Stage (Desktop two-pane M3 List-Detail) -->
+          <div class="journey-stage-wrap">
+            <div class="journey-stage" id="journey-stage" data-atmo="balanced">
+              <div class="journey-frame is-active" data-step="0">
+                <picture>
+                  <source srcset="assets/saloon-lasertag.webp" type="image/webp" />
+                  <img src="assets/saloon-lasertag.jpg" alt="Wild West Laser Tag arena with Saloon, Bank, Sheriff Office, and upper wooden bridge" loading="lazy" />
+                </picture>
+                <div class="hotspot-layer">
+                  <button class="hotspot" type="button" style="--hx: 18%; --hy: 42%;" data-title="Saloon Entry" data-body="Swing open the saloon doors for close-quarters ambushes along the boardwalk beneath hanging oil lanterns." aria-label="Inspect Saloon Entry">
+                    <span class="hotspot-ring"></span><span class="hotspot-core">+</span>
+                  </button>
+                  <button class="hotspot" type="button" style="--hx: 50%; --hy: 14%;" data-title="Overhead Catwalk" data-body="Hold the high ground on the suspended wooden bridge crossing Main Street with sightlines down every alley." aria-label="Inspect Overhead Catwalk">
+                    <span class="hotspot-ring"></span><span class="hotspot-core">+</span>
+                  </button>
+                  <button class="hotspot" type="button" style="--hx: 82%; --hy: 44%;" data-title="Sheriff's Office" data-body="Duck between stone walls, timber hitching rails, and wanted posters to flank the opposing squad." aria-label="Inspect Sheriff's Office">
+                    <span class="hotspot-ring"></span><span class="hotspot-core">+</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="journey-frame" data-step="1">
+                <picture>
+                  <source srcset="assets/goland-vr.webp" type="image/webp" />
+                  <img src="assets/goland-vr.jpg" alt="GO.Land VR free-roam arena with geometric green and amber floor inside timber lodge" loading="lazy" />
+                </picture>
+                <div class="hotspot-layer">
+                  <button class="hotspot" type="button" style="--hx: 53%; --hy: 52%;" data-title="Free-Roam Arena Floor" data-body="Wireless headsets let entire squads crouch, dodge, and move naturally together inside the geometric court." aria-label="Inspect Free-Roam Arena Floor">
+                    <span class="hotspot-ring"></span><span class="hotspot-core">+</span>
+                  </button>
+                  <button class="hotspot" type="button" style="--hx: 15%; --hy: 72%;" data-title="Spectator Couch" data-body="Friends cheer every match from leather seating with hot food and drinks right beside the arena glass." aria-label="Inspect Spectator Couch">
+                    <span class="hotspot-ring"></span><span class="hotspot-core">+</span>
+                  </button>
+                  <button class="hotspot" type="button" style="--hx: 26%; --hy: 19%;" data-title="Bowling Horizon" data-body="Open sightlines link the VR stage straight to the glowing pins and dining booths across the hall." aria-label="Inspect Bowling Horizon">
+                    <span class="hotspot-ring"></span><span class="hotspot-core">+</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="journey-frame" data-step="2">
+                <picture>
+                  <source srcset="assets/lasertag-balcony.webp" type="image/webp" />
+                  <img src="assets/lasertag-balcony.jpg" alt="Two-level timber and stone laser tag maze viewed from the upper balcony overlooking bowling lanes" loading="lazy" />
+                </picture>
+                <div class="hotspot-layer">
+                  <button class="hotspot" type="button" style="--hx: 64%; --hy: 63%;" data-title="Upper Sniper Deck" data-body="Kneel behind heavy timber railings to guard glowing base targets across the fog-filled lower maze." aria-label="Inspect Upper Sniper Deck">
+                    <span class="hotspot-ring"></span><span class="hotspot-core">+</span>
+                  </button>
+                  <button class="hotspot" type="button" style="--hx: 24%; --hy: 40%;" data-title="Interactive Wall Targets" data-body="Lit emerald and cobalt wall beacons reward coordinated strikes and rapid point swings." aria-label="Inspect Interactive Wall Targets">
+                    <span class="hotspot-ring"></span><span class="hotspot-core">+</span>
+                  </button>
+                  <button class="hotspot" type="button" style="--hx: 86%; --hy: 56%;" data-title="Lanes Right Next Door" data-body="Open timber frames look directly out onto the sunlit bowling alley so every zone feels connected." aria-label="Inspect Lanes Right Next Door">
+                    <span class="hotspot-ring"></span><span class="hotspot-core">+</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="journey-frame" data-step="3">
+                <picture>
+                  <source srcset="assets/bowling-lounge.webp" type="image/webp" />
+                  <img src="assets/bowling-lounge.jpg" alt="Boutique bowling alley surrounded by warm timber columns, leather benches, bar, and green hill windows" loading="lazy" />
+                </picture>
+                <div class="hotspot-layer">
+                  <button class="hotspot" type="button" style="--hx: 46%; --hy: 37%;" data-title="Stone &amp; Timber Bar" data-body="Grab cold drinks and share plates from the central stone-clad bar between frames." aria-label="Inspect Stone and Timber Bar">
+                    <span class="hotspot-ring"></span><span class="hotspot-core">+</span>
+                  </button>
+                  <button class="hotspot" type="button" style="--hx: 71%; --hy: 35%;" data-title="Hillside Daylight" data-body="Floor-to-ceiling black steel windows frame rolling green hills right behind the approach." aria-label="Inspect Hillside Daylight">
+                    <span class="hotspot-ring"></span><span class="hotspot-core">+</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="journey-frame" data-step="4">
+                <picture>
+                  <source srcset="assets/birthday-loft.webp" type="image/webp" />
+                  <img src="assets/birthday-loft.jpg" alt="Upstairs wood loft party room with chalkboard, birthday cake, pizza, balloons, and view of bowling lanes" loading="lazy" />
+                </picture>
+                <div class="hotspot-layer">
+                  <button class="hotspot" type="button" style="--hx: 66%; --hy: 30%;" data-title="Custom Chalkboard Wall" data-body="Personalize the timber mezzanine with birthday shoutouts, team names, or event banners." aria-label="Inspect Custom Chalkboard Wall">
+                    <span class="hotspot-ring"></span><span class="hotspot-core">+</span>
+                  </button>
+                  <button class="hotspot" type="button" style="--hx: 39%; --hy: 49%;" data-title="Bowling Overlook" data-body="Kids and guests lean over the wooden mezzanine railing to watch games unfold below." aria-label="Inspect Bowling Overlook">
+                    <span class="hotspot-ring"></span><span class="hotspot-core">+</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Live Hotspot Popover -->
+              <div class="hotspot-popover" id="hotspot-popover" hidden role="status" aria-live="polite">
+                <button class="popover-close" id="popover-close" type="button" aria-label="Close detail">&times;</button>
+                <strong id="popover-title"></strong>
+                <p id="popover-body"></p>
+              </div>
+
+              <div class="stage-caption" id="stage-caption">
+                <span class="stage-badge" id="stage-badge">Floor 1 · Main Street</span>
+                <span class="stage-hint">Tap any + marker on the scene</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Scrolling Narrative Steps -->
+          <div class="journey-steps" id="journey-steps">
+            <article class="journey-step is-active" data-step="0" tabindex="0">
+              <div class="step-accent" style="--accent: #ee5244;"></div>
+              <h3>Wild West Laser Tag</h3>
+              <p>Battle across a full-scale timber frontier complete with a Saloon, General Store, Bank, Sheriff’s Office, hay-bale cover, and a suspended overhead bridge drenched in warm lantern fog.</p>
+              <div class="step-tags">
+                <span>2-Story Set</span>
+                <span>Red vs Green Squads</span>
+                <span>Lantern Haze</span>
+              </div>
+            </article>
+
+            <article class="journey-step" data-step="1" tabindex="0">
+              <div class="step-accent" style="--accent: #3f8c64;"></div>
+              <h3>GO.Land VR Arena</h3>
+              <p>Jump into wireless free-roam virtual reality framed by the signature forest-green and amber geometric court. Squadmates crouch, lean, and move together while friends watch live from the lounge couch.</p>
+              <div class="step-tags">
+                <span>Free-Roam</span>
+                <span>Multi-Player</span>
+                <span>Spectator Lounge</span>
+              </div>
+            </article>
+
+            <article class="journey-step" data-step="2" tabindex="0">
+              <div class="step-accent" style="--accent: #3be882;"></div>
+              <h3>Timber &amp; Stone Maze</h3>
+              <p>Enter through the carved wooden archway into a layered stone fortress with glowing emerald and blue wall beacons, elevated sniper balconies, and dramatic amber haze contrasting the bright bowling hall outside.</p>
+              <div class="step-tags">
+                <span>Balcony Overlook</span>
+                <span>Glowing Beacons</span>
+                <span>Dual-Level Flow</span>
+              </div>
+            </article>
+
+            <article class="journey-step" data-step="3" tabindex="0">
+              <div class="step-accent" style="--accent: #d98a32;"></div>
+              <h3>Boutique Bowling &amp; Bar</h3>
+              <p>Trade dim arena fog for sunlit timber beams, supple leather seating, crisp hardwood lanes, and panoramic windows over green hills. Order fries, burgers, and cold bottles from the central stone bar.</p>
+              <div class="step-tags">
+                <span>Hillside Views</span>
+                <span>Leather Booths</span>
+                <span>Bar &amp; Kitchen</span>
+              </div>
+            </article>
+
+            <article class="journey-step" data-step="4" tabindex="0">
+              <div class="step-accent" style="--accent: #b86b49;"></div>
+              <h3>Private Birthday Loft</h3>
+              <p>Celebrate high above the action on the warm wooden mezzanine with long farm tables, pizza, cake, sage-and-terracotta balloons, and a custom chalkboard overlooking the lanes and bar below.</p>
+              <div class="step-tags">
+                <span>Mezzanine View</span>
+                <span>Pizza &amp; Cake</span>
+                <span>Private Setup</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. INTERACTIVE PLAYABLE MINI-EXPERIENCE: LASER TAG CROSSFIRE -->
+    <section class="range-section" id="range" aria-labelledby="range-heading">
+      <div class="container">
+        <div class="section-header section-header-row reveal">
+          <div>
+            <h2 id="range-heading" class="section-title">Step into the crossfire</h2>
+            <p class="section-sub">Try a 20-second interactive preview right inside our real Laser Tag arenas. Pick your vest, lock onto glowing targets, and chain hits for bonus combos.</p>
+          </div>
+          <div class="range-toolbar">
+            <div class="segmented" role="group" aria-label="Choose arena map">
+              <button type="button" class="seg-btn is-active" data-map="saloon">Saloon</button>
+              <button type="button" class="seg-btn" data-map="balcony">Balcony</button>
+            </div>
+            <div class="segmented" role="group" aria-label="Choose squad color">
+              <button type="button" class="seg-btn is-active squad-green" data-squad="emerald">Emerald</button>
+              <button type="button" class="seg-btn squad-red" data-squad="ember">Ember</button>
+            </div>
+            <button type="button" class="icon-btn sound-toggle" id="sound-toggle" aria-pressed="false" aria-label="Toggle laser sound effects" title="Toggle sound">
+              <svg class="icon-muted" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+              <svg class="icon-sound" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="range-shell reveal">
+          <!-- HUD -->
+          <div class="range-hud" aria-live="polite">
+            <div class="hud-stat">
+              <span class="hud-label">Score</span>
+              <span class="hud-value mono" id="hud-score">0000</span>
+            </div>
+            <div class="hud-stat">
+              <span class="hud-label">Combo</span>
+              <span class="hud-value mono" id="hud-combo">×1</span>
+            </div>
+            <div class="hud-stat">
+              <span class="hud-label">Time</span>
+              <span class="hud-value mono" id="hud-time">20.0</span>
+            </div>
+            <div class="hud-stat">
+              <span class="hud-label">Best</span>
+              <span class="hud-value mono" id="hud-best">0000</span>
+            </div>
+          </div>
+
+          <!-- Playable Arena Viewport -->
+          <div class="range-viewport" id="range-viewport" data-squad="emerald" data-map="saloon">
+            <img id="range-bg-img" src="assets/saloon-lasertag.webp" alt="Interactive Wild West Laser Tag target arena" draggable="false" />
+            <div class="range-atmosphere" aria-hidden="true"></div>
+
+            <!-- Dynamic laser beam SVG overlay -->
+            <svg class="laser-svg" id="laser-svg" viewBox="0 0 1000 560" preserveAspectRatio="none" aria-hidden="true"></svg>
+
+            <!-- Spawned targets layer -->
+            <div class="target-layer" id="target-layer"></div>
+
+            <!-- Floating score popups layer -->
+            <div class="popup-layer" id="popup-layer" aria-hidden="true"></div>
+
+            <!-- Pointer-following tactical reticle -->
+            <div class="reticle" id="reticle" aria-hidden="true">
+              <svg viewBox="0 0 64 64" width="52" height="52" fill="none">
+                <circle cx="32" cy="32" r="20" stroke="currentColor" stroke-width="1.8" stroke-dasharray="10 6" />
+                <circle cx="32" cy="32" r="3" fill="currentColor" />
+                <line x1="32" y1="4" x2="32" y2="14" stroke="currentColor" stroke-width="2" />
+                <line x1="32" y1="50" x2="32" y2="60" stroke="currentColor" stroke-width="2" />
+                <line x1="4" y1="32" x2="14" y2="32" stroke="currentColor" stroke-width="2" />
+                <line x1="50" y1="32" x2="60" y2="32" stroke="currentColor" stroke-width="2" />
+              </svg>
+            </div>
+
+            <!-- Start / Result Overlay -->
+            <div class="range-overlay" id="range-overlay">
+              <div class="range-overlay-card">
+                <h3 id="range-overlay-title">Ready to tag?</h3>
+                <p id="range-overlay-desc">Click glowing vest beacons before they fade. Rapid hits stack your combo multiplier up to ×5.</p>
+                <button type="button" class="btn btn-amber btn-lg" id="start-range-btn">Start 20s Round</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. SCROLL-CHOREOGRAPHED PARALLAX FILMSTRIP (DAY/NIGHT TRANSITION) -->
+    <section class="filmstrip-band" aria-label="From neon-lit arena dusk to sunlit lodge views">
+      <div class="filmstrip-track track-left">
+        <figure class="film-tile"><img src="assets/lasertag-entrance.webp" alt="Laser Tag timber archway entrance with warm fog" loading="lazy" /></figure>
+        <figure class="film-tile"><img src="assets/saloon-lasertag.webp" alt="Wild West Saloon laser tag Main Street" loading="lazy" /></figure>
+        <figure class="film-tile"><img src="assets/lasertag-balcony.webp" alt="Upper wooden laser tag balcony" loading="lazy" /></figure>
+        <figure class="film-tile"><img src="assets/goland-vr.webp" alt="GO.Land VR geometric arena" loading="lazy" /></figure>
+      </div>
+      <div class="container filmstrip-center reveal">
+        <p class="filmstrip-quote">Amber lantern fog downstairs.<br />Rolling green hills upstairs.</p>
+      </div>
+      <div class="filmstrip-track track-right">
+        <figure class="film-tile"><img src="assets/bowling-lounge.webp" alt="Sunlit boutique bowling lounge and bar" loading="lazy" /></figure>
+        <figure class="film-tile"><img src="assets/birthday-loft.webp" alt="Loft birthday party overlooking bowling" loading="lazy" /></figure>
+        <figure class="film-tile"><img src="assets/goland-vr.webp" alt="Friends cheering beside GO.Land VR" loading="lazy" /></figure>
+        <figure class="film-tile"><img src="assets/lasertag-entrance.webp" alt="Entrance glowing into the bowling hall" loading="lazy" /></figure>
+      </div>
+    </section>
+
+    <!-- 6. SPATIAL 3D GALLERY DECK (ALL 6 REAL PHOTOGRAPHS) -->
+    <section class="gallery-section" id="gallery" aria-labelledby="gallery-heading">
+      <div class="container">
+        <div class="section-header section-header-row reveal">
+          <div>
+            <h2 id="gallery-heading" class="section-title">Every angle of GO.Land</h2>
+            <p class="section-sub">Tilt each frame with your cursor or open any photograph full-screen with smooth View Transitions.</p>
+          </div>
+
+          <div class="filter-tabs" id="filter-tabs" role="tablist" aria-label="Filter gallery by zone">
+            <span class="filter-pill" id="filter-pill" aria-hidden="true"></span>
+            <button type="button" class="filter-btn is-active" role="tab" aria-selected="true" data-filter="all">All</button>
+            <button type="button" class="filter-btn" role="tab" aria-selected="false" data-filter="lasertag">Laser Tag</button>
+            <button type="button" class="filter-btn" role="tab" aria-selected="false" data-filter="vr">VR Arena</button>
+            <button type="button" class="filter-btn" role="tab" aria-selected="false" data-filter="bowling">Bowling</button>
+            <button type="button" class="filter-btn" role="tab" aria-selected="false" data-filter="events">Events</button>
+          </div>
+        </div>
+
+        <div class="gallery-grid" id="gallery-grid">
+          <button class="gallery-card tilt-card" type="button" data-category="lasertag" data-index="0" data-caption="Wild West Saloon — Main Street Arena" data-desc="Full-scale frontier facade with Saloon, Bank, Sheriff’s Office, hay-bale cover, and suspended bridge.">
+            <span class="card-media">
+              <picture>
+                <source srcset="assets/saloon-lasertag.webp" type="image/webp" />
+                <img src="assets/saloon-lasertag.jpg" alt="Wild West Saloon laser tag arena in full action" loading="lazy" />
+              </picture>
+              <span class="card-glare" aria-hidden="true"></span>
+            </span>
+            <span class="card-footer">
+              <strong>Wild West Saloon</strong>
+              <span>Laser Tag</span>
+            </span>
+          </button>
+
+          <button class="gallery-card tilt-card" type="button" data-category="vr" data-index="1" data-caption="GO.Land VR — Geometric Free-Roam Court" data-desc="Multiplayer wireless VR arena framed by spectator couches, warm Edison bulbs, and bowling lanes beyond.">
+            <span class="card-media">
+              <picture>
+                <source srcset="assets/goland-vr.webp" type="image/webp" />
+                <img src="assets/goland-vr.jpg" alt="GO.Land VR arena with players and spectators cheering" loading="lazy" />
+              </picture>
+              <span class="card-glare" aria-hidden="true"></span>
+            </span>
+            <span class="card-footer">
+              <strong>GO.Land VR Court</strong>
+              <span>VR Arena</span>
+            </span>
+          </button>
+
+          <button class="gallery-card tilt-card" type="button" data-category="lasertag" data-index="2" data-caption="Two-Story Timber Entrance" data-desc="Hand-cut Laser Tag sign above the fog-filled archway with an elevated balcony lookout connecting to bowling.">
+            <span class="card-media">
+              <picture>
+                <source srcset="assets/lasertag-entrance.webp" type="image/webp" />
+                <img src="assets/lasertag-entrance.jpg" alt="Timber and stone Laser Tag entrance sign with sniper on balcony" loading="lazy" />
+              </picture>
+              <span class="card-glare" aria-hidden="true"></span>
+            </span>
+            <span class="card-footer">
+              <strong>Arena Entrance</strong>
+              <span>Laser Tag</span>
+            </span>
+          </button>
+
+          <button class="gallery-card tilt-card" type="button" data-category="lasertag" data-index="3" data-caption="Upper Balcony Catwalk" data-desc="High-ground tactical deck wrapping the stone maze with glowing green and blue interactive targets.">
+            <span class="card-media">
+              <picture>
+                <source srcset="assets/lasertag-balcony.webp" type="image/webp" />
+                <img src="assets/lasertag-balcony.jpg" alt="Upper balcony overlooking two-story stone laser tag maze" loading="lazy" />
+              </picture>
+              <span class="card-glare" aria-hidden="true"></span>
+            </span>
+            <span class="card-footer">
+              <strong>Balcony Overlook</strong>
+              <span>Laser Tag</span>
+            </span>
+          </button>
+
+          <button class="gallery-card tilt-card" type="button" data-category="bowling" data-index="4" data-caption="Boutique Bowling &amp; Stone Bar" data-desc="Warm timber columns, leather seating, bar drinks, fries, and sweeping daylight windows overlooking green hills.">
+            <span class="card-media">
+              <picture>
+                <source srcset="assets/bowling-lounge.webp" type="image/webp" />
+                <img src="assets/bowling-lounge.jpg" alt="Bowling lanes with stone bar and green hillside view" loading="lazy" />
+              </picture>
+              <span class="card-glare" aria-hidden="true"></span>
+            </span>
+            <span class="card-footer">
+              <strong>Bowling &amp; Bar</strong>
+              <span>Bowling</span>
+            </span>
+          </button>
+
+          <button class="gallery-card tilt-card" type="button" data-category="events" data-index="5" data-caption="Upstairs Birthday Loft" data-desc="Private timber mezzanine table set with cake, pizza, sage-and-terracotta balloons, and custom chalkboard.">
+            <span class="card-media">
+              <picture>
+                <source srcset="assets/birthday-loft.webp" type="image/webp" />
+                <img src="assets/birthday-loft.jpg" alt="Birthday party in wooden loft overlooking bowling alley" loading="lazy" />
+              </picture>
+              <span class="card-glare" aria-hidden="true"></span>
+            </span>
+            <span class="card-footer">
+              <strong>Birthday Loft</strong>
+              <span>Events</span>
+            </span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. LIGHT CREAM INTERLUDE: BOWLING LANE SIMULATOR -->
+    <section class="cream-section" id="bowling-sim" aria-labelledby="bowling-heading">
+      <div class="container bowling-grid">
+        <div class="bowling-copy reveal">
+          <h2 id="bowling-heading" class="section-title dark-ink">Roll a quick frame</h2>
+          <p class="section-sub dark-sub">Charge the power bar, hit the golden sweet spot, and launch straight down our timber lane. Every roll triggers real-time pin physics and strike celebrations.</p>
+
+          <div class="lane-controls">
+            <button type="button" class="btn btn-forest btn-lg" id="bowl-btn">Hold to Charge / Click to Roll</button>
+            <button type="button" class="btn btn-cream-outline" id="reset-pins-btn">Reset Pins</button>
+          </div>
+
+          <div class="power-meter-wrap" aria-label="Throw power meter">
+            <div class="power-meter">
+              <span class="power-sweet" aria-hidden="true"></span>
+              <span class="power-fill" id="power-fill"></span>
+            </div>
+            <div class="power-meta">
+              <span class="mono" id="bowl-status">Tap or hold to aim</span>
+              <span class="mono" id="bowl-score-readout">Strikes: 0</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="lane-stage reveal" id="lane-stage">
+          <canvas class="lane-confetti" id="lane-confetti" aria-hidden="true"></canvas>
+          <svg class="lane-svg" id="lane-svg" viewBox="0 0 640 240" role="img" aria-label="Interactive bowling lane simulator">
+            <defs>
+              <linearGradient id="woodLane" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#c99659" />
+                <stop offset="55%" stop-color="#e3bc82" />
+                <stop offset="100%" stop-color="#b8844b" />
+              </linearGradient>
+              <linearGradient id="gutterGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#2a221b" />
+                <stop offset="100%" stop-color="#403328" />
+              </linearGradient>
+            </defs>
+            <!-- Gutters -->
+            <rect x="0" y="16" width="640" height="208" rx="22" fill="url(#gutterGrad)" />
+            <!-- Hardwood lane -->
+            <polygon points="0,42 590,72 590,168 0,198" fill="url(#woodLane)" />
+            <!-- Subtle plank stripes -->
+            <line x1="0" y1="74" x2="590" y2="92" stroke="#9e6d39" stroke-opacity="0.32" stroke-width="1.5" />
+            <line x1="0" y1="104" x2="590" y2="110" stroke="#9e6d39" stroke-opacity="0.32" stroke-width="1.5" />
+            <line x1="0" y1="136" x2="590" y2="130" stroke="#9e6d39" stroke-opacity="0.32" stroke-width="1.5" />
+            <line x1="0" y1="166" x2="590" y2="148" stroke="#9e6d39" stroke-opacity="0.32" stroke-width="1.5" />
+            <!-- Approach arrows -->
+            <g fill="#2d6046" opacity="0.7">
+              <polygon points="160,120 176,115 176,125" />
+              <polygon points="195,103 211,98 211,108" />
+              <polygon points="195,137 211,132 211,142" />
+            </g>
+            <!-- Pin deck -->
+            <rect x="572" y="64" width="68" height="112" rx="10" fill="#1b1612" opacity="0.22" />
+            <!-- Dynamic Pins Layer -->
+            <g id="pins-layer"></g>
+            <!-- Animated Bowling Ball -->
+            <g id="bowling-ball" transform="translate(64, 120)">
+              <circle cx="0" cy="0" r="18" fill="#5e365c" stroke="#2f182e" stroke-width="2" />
+              <circle cx="-5" cy="-6" r="4" fill="#d9a6d5" opacity="0.38" />
+              <circle cx="5" cy="-4" r="2.2" fill="#1b121b" />
+              <circle cx="7" cy="2" r="2.2" fill="#1b121b" />
+              <circle cx="1" cy="3" r="2.2" fill="#1b121b" />
+            </g>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. M3 SUPPORTING-PANE INTERACTIVE GROUP PLANNER -->
+    <section class="planner-section" id="planner" aria-labelledby="planner-heading">
+      <div class="container">
+        <div class="section-header reveal">
+          <h2 id="planner-heading" class="section-title">Build your night</h2>
+          <p class="section-sub">Mix arenas, dial in your group size, and preview how your session flows across the lodge. (Interactive preview — no checkout or prices assumed.)</p>
+        </div>
+
+        <div class="planner-layout reveal">
+          <!-- Primary Controls Pane -->
+          <div class="planner-controls">
+            <div class="control-block">
+              <div class="control-head">
+                <label for="group-size">Group Size</label>
+                <span class="mono value-badge" id="group-size-value">12 guests</span>
+              </div>
+              <input id="group-size" class="range-slider" type="range" min="4" max="40" value="12" step="1" />
+              <div class="slider-ticks"><span>4</span><span>16</span><span>28</span><span>40</span></div>
+            </div>
+
+            <div class="control-block">
+              <span class="control-label">Occasion</span>
+              <div class="chip-grid" id="occasion-group" role="radiogroup" aria-label="Choose occasion">
+                <button type="button" class="choice-chip is-selected" role="radio" aria-checked="true" data-occasion="Friends Night">Friends Night</button>
+                <button type="button" class="choice-chip" role="radio" aria-checked="false" data-occasion="Birthday Party">Birthday Party</button>
+                <button type="button" class="choice-chip" role="radio" aria-checked="false" data-occasion="Team Outing">Team Outing</button>
+                <button type="button" class="choice-chip" role="radio" aria-checked="false" data-occasion="Family Day">Family Day</button>
+              </div>
+            </div>
+
+            <div class="control-block">
+              <span class="control-label">Select Experiences</span>
+              <div class="activity-grid" id="activity-grid">
+                <button type="button" class="activity-tile is-selected" aria-pressed="true" data-activity="laser" data-mins="40" data-label="Laser Tag" data-color="#ee5244">
+                  <span class="tile-dot" style="background: #ee5244;"></span>
+                  <span><strong>Laser Tag</strong><small>Two-story Wild West</small></span>
+                  <span class="tile-mins mono">40m</span>
+                </button>
+                <button type="button" class="activity-tile is-selected" aria-pressed="true" data-activity="vr" data-mins="35" data-label="GO.Land VR" data-color="#3f8c64">
+                  <span class="tile-dot" style="background: #3f8c64;"></span>
+                  <span><strong>GO.Land VR</strong><small>Free-roam court</small></span>
+                  <span class="tile-mins mono">35m</span>
+                </button>
+                <button type="button" class="activity-tile is-selected" aria-pressed="true" data-activity="bowling" data-mins="50" data-label="Bowling" data-color="#d98a32">
+                  <span class="tile-dot" style="background: #d98a32;"></span>
+                  <span><strong>Bowling</strong><small>Timber lanes</small></span>
+                  <span class="tile-mins mono">50m</span>
+                </button>
+                <button type="button" class="activity-tile" aria-pressed="false" data-activity="loft" data-mins="45" data-label="Loft &amp; Bar" data-color="#b86b49">
+                  <span class="tile-dot" style="background: #b86b49;"></span>
+                  <span><strong>Loft &amp; Bar</strong><small>Pizza, cake &amp; drinks</small></span>
+                  <span class="tile-mins mono">45m</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Supporting Live Preview Pane -->
+          <aside class="planner-summary" aria-live="polite">
+            <div class="summary-top">
+              <span class="summary-kicker" id="summary-occasion">Friends Night · Preview</span>
+              <h3 class="summary-total mono" id="summary-duration">2h 05m</h3>
+              <p class="summary-rec" id="summary-rec">Split into 2 rotating squads of 6 so everyone stays in motion.</p>
+            </div>
+
+            <!-- Animated proportional timeline -->
+            <div class="timeline-bar" id="timeline-bar" aria-label="Session duration breakdown"></div>
+            <ul class="timeline-legend" id="timeline-legend"></ul>
+
+            <button type="button" class="btn btn-amber btn-lg btn-full" id="open-plan-summary">
+              <span>Preview Itinerary Card</span>
+            </button>
+            <p class="planner-note">Sample flow planner only. Contact the venue directly for live booking times and availability.</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a class="brand-mark" href="#hero">
+          <span class="brand-geo" aria-hidden="true">
+            <svg viewBox="0 0 32 32" width="24" height="24" fill="none">
+              <polygon points="4,26 16,6 28,26" fill="#2d6046" />
+              <polygon points="16,6 28,26 20,26" fill="#d98a32" />
+              <polygon points="4,26 12,26 16,14" fill="#f2eadc" opacity="0.9" />
+            </svg>
+          </span>
+          <span class="brand-text">GO<span class="brand-dot">.</span>Land</span>
+        </a>
+        <p>Wild West Laser Tag · Free-Roam VR · Timber Bowling · Loft Celebrations.</p>
+      </div>
+
+      <div class="footer-meta">
+        <button type="button" class="tokens-badge" id="open-tokens-btn">
+          <span class="tokens-dot" aria-hidden="true"></span>
+          <span>Apple HIG + M3 Tokens</span>
+          <span class="mono" id="live-breakpoint-chip">Large</span>
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- LIGHTBOX DIALOG -->
+  <dialog class="modal-dialog lightbox-dialog" id="lightbox-dialog" aria-label="Photo lightbox">
+    <button type="button" class="modal-close" id="lightbox-close" aria-label="Close lightbox">&times;</button>
+    <div class="lightbox-body">
+      <button type="button" class="lightbox-nav prev" id="lightbox-prev" aria-label="Previous photo">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+      </button>
+      <figure class="lightbox-figure">
+        <img id="lightbox-img" src="assets/saloon-lasertag.webp" alt="" />
+        <figcaption>
+          <strong id="lightbox-caption"></strong>
+          <span id="lightbox-desc"></span>
+          <span class="mono lightbox-count" id="lightbox-count">1 / 6</span>
+        </figcaption>
+      </figure>
+      <button type="button" class="lightbox-nav next" id="lightbox-next" aria-label="Next photo">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+      </button>
+    </div>
+  </dialog>
+
+  <!-- ITINERARY PREVIEW DIALOG -->
+  <dialog class="modal-dialog plan-dialog" id="plan-dialog" aria-labelledby="plan-dialog-title">
+    <button type="button" class="modal-close" id="plan-close" aria-label="Close itinerary preview">&times;</button>
+    <h3 id="plan-dialog-title">Your GO.Land Session Preview</h3>
+    <p class="dialog-lead">Share this sample outline with your group. No reservation is submitted from this demo site.</p>
+    <pre class="plan-code mono" id="plan-code"></pre>
+    <div class="dialog-actions">
+      <button type="button" class="btn btn-amber" id="copy-plan-btn">Copy Summary</button>
+      <button type="button" class="btn btn-glass" id="plan-done-btn">Done</button>
+    </div>
+  </dialog>
+
+  <!-- DESIGN SYSTEM TOKENS INSPECTOR DIALOG (Jackmudr Method) -->
+  <dialog class="modal-dialog tokens-dialog" id="tokens-dialog" aria-labelledby="tokens-dialog-title">
+    <button type="button" class="modal-close" id="tokens-close" aria-label="Close design tokens inspector">&times;</button>
+    <h3 id="tokens-dialog-title">Design System Spec (DESIGN.md)</h3>
+    <p class="dialog-lead">Built using <strong>Apple Human Interface Guidelines</strong> (hierarchy, safe areas, glass controls) paired with <strong>Material Design 3</strong> (5 window size classes, canonical layouts, spring motion).</p>
+
+    <div class="tokens-live-bar">
+      <span>Live Viewport</span>
+      <strong class="mono" id="inspector-viewport">—</strong>
+      <span class="badge-class mono" id="inspector-class">—</span>
+    </div>
+
+    <div class="tokens-section">
+      <h4>Color Tokens (click to copy)</h4>
+      <div class="swatch-grid" id="swatch-grid"></div>
+    </div>
+
+    <div class="tokens-section">
+      <h4>4px / 8px Spacing Scale</h4>
+      <div class="spacing-bars" id="spacing-bars"></div>
+    </div>
+
+    <div class="tokens-section">
+      <h4>Expressive Spring Motion Test</h4>
+      <div class="spring-demo-row">
+        <button type="button" class="btn btn-amber" id="spring-test-btn">Trigger Spring Bounce</button>
+        <div class="spring-track"><span class="spring-orb" id="spring-orb"></span></div>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
